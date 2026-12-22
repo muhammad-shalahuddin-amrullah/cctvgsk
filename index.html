@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCTV Perempatan Wringinanom — Pemantauan 4 Titik</title>
+  <meta
+    name="description"
+    content="Dashboard web statis untuk memantau 4 kamera CCTV Perempatan Wringinanom, Gresik."
+  />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" aria-hidden="true"></div>
+      <div>
+        <h1 id="page-title">CCTV Perempatan Wringinanom</h1>
+        <p id="page-subtitle" class="subtitle">
+          Dashboard Pemantauan 4 Titik · Sumber:
+          <a id="source-link" href="https://cctvkanjeng.gresikkab.go.id/" target="_blank" rel="noopener noreferrer">
+            cctvkanjeng.gresikkab.go.id
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="clock" id="wib-clock" aria-live="off">--:--:-- WIB</div>
+
+      <div class="btn-group" role="group" aria-label="Tata letak tampilan">
+        <button id="layout-grid" class="btn btn-icon is-active" type="button" title="Tampilan Grid 2×2">
+          Grid 2×2
+        </button>
+        <button id="layout-single" class="btn btn-icon" type="button" title="Tampilan 1 Kolom">
+          Fokus
+        </button>
+      </div>
+
+      <button id="reload-all" class="btn" type="button" title="Muat ulang semua stream">
+        Muat Ulang
+      </button>
+      <button id="open-settings" class="btn btn-primary" type="button">
+        Atur Kamera
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="notice-banner" class="notice" hidden>
+      <div class="notice-text" id="notice-text"></div>
+      <div class="notice-actions">
+        <a
+          class="btn btn-sm"
+          href="https://cctvkanjeng.gresikkab.go.id/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Buka Situs Resmi
+        </a>
+        <button id="notice-config-btn" class="btn btn-sm btn-primary" type="button">
+          Atur URL / Proxy
+        </button>
+      </div>
+    </section>
+
+    <section id="camera-grid" class="camera-grid" aria-label="Daftar 4 kamera CCTV Perempatan Wringinanom">
+      <!-- Kartu kamera dirender oleh app.js -->
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>
+      Static site siap deploy ke GitHub Pages · Konfigurasi permanen disimpan di <code>config.js</code>
+    </span>
+    <span>
+      4 titik: CCTV Perempatan Wringinanom 1–4 · Koordinat <code>-7.39580, 112.53011</code>
+    </span>
+  </footer>
+
+  <!-- Modal Pengaturan 4 Kamera -->
+  <dialog id="settings-dialog" class="modal">
+    <form id="settings-form" method="dialog" class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2>Atur 4 Kamera CCTV Wringinanom</h2>
+          <p class="modal-desc">
+            Perubahan disimpan di browser ini (<code>localStorage</code>). Gunakan tombol
+            <strong>Salin config.js</strong> untuk menyimpan permanen ke repo GitHub Pages.
+          </p>
+        </div>
+        <button id="close-settings" class="btn btn-icon" type="button" aria-label="Tutup">
+          Tutup
+        </button>
+      </div>
+
+      <div id="settings-fields" class="settings-list"></div>
+
+      <div class="modal-footer">
+        <button id="reset-settings" class="btn btn-danger" type="button">
+          Reset ke config.js
+        </button>
+        <div class="modal-footer-right">
+          <button id="copy-config" class="btn" type="button">
+            Salin config.js
+          </button>
+          <button class="btn btn-primary" type="submit">
+            Simpan &amp; Terapkan
+          </button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
